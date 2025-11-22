@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.Nationalized;
+import org.hibernate.annotations.UuidGenerator;
 
 import java.math.BigDecimal;
 
@@ -18,6 +19,7 @@ public class Product {
     @Id
     @Size(max = 20)
     @Column(name = "ProductID", nullable = false, length = 20)
+    @UuidGenerator
     private String productID;
 
     @Size(max = 100)

@@ -9,6 +9,7 @@ import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.Nationalized;
+import org.hibernate.annotations.UuidGenerator;
 
 @Getter
 @Setter
@@ -18,6 +19,7 @@ public class Category {
     @Id
     @Size(max = 20)
     @Column(name = "CategoryID", nullable = false, length = 20)
+    @UuidGenerator
     private String categoryID;
 
     @Size(max = 100)

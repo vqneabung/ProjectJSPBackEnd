@@ -9,6 +9,7 @@ import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.Nationalized;
+import org.hibernate.annotations.UuidGenerator;
 
 @Getter
 @Setter
@@ -18,6 +19,7 @@ public class PaymentMethod {
     @Id
     @Size(max = 20)
     @Column(name = "PaymentID", nullable = false, length = 20)
+    @UuidGenerator
     private String paymentID;
 
     @Size(max = 50)

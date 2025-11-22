@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.Nationalized;
+import org.hibernate.annotations.UuidGenerator;
 
 import java.time.LocalDate;
 
@@ -17,6 +18,7 @@ public class WeeklyPlan {
     @Id
     @Size(max = 20)
     @Column(name = "PlanID", nullable = false, length = 20)
+    @UuidGenerator
     private String planID;
 
     @Size(max = 255)

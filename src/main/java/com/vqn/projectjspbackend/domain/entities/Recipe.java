@@ -7,6 +7,7 @@ import lombok.Setter;
 import org.hibernate.annotations.Nationalized;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
+import org.hibernate.annotations.UuidGenerator;
 
 @Getter
 @Setter
@@ -16,6 +17,7 @@ public class Recipe {
     @Id
     @Size(max = 20)
     @Column(name = "RecipeID", nullable = false, length = 20)
+    @UuidGenerator
     private String recipeID;
 
     @ManyToOne(fetch = FetchType.LAZY)

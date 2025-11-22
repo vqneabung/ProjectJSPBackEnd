@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.Nationalized;
+import org.hibernate.annotations.UuidGenerator;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -19,6 +20,7 @@ public class Order {
     @Id
     @Size(max = 50)
     @Column(name = "OrderID", nullable = false, length = 50)
+    @UuidGenerator
     private String orderID;
 
     @Size(max = 50)

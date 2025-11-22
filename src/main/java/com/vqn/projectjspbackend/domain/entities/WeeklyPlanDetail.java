@@ -7,6 +7,7 @@ import lombok.Setter;
 import org.hibernate.annotations.Nationalized;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
+import org.hibernate.annotations.UuidGenerator;
 
 @Getter
 @Setter
@@ -16,6 +17,7 @@ public class WeeklyPlanDetail {
     @Id
     @Size(max = 50)
     @Column(name = "PlanDetailID", nullable = false, length = 50)
+    @UuidGenerator
     private String planDetailID;
 
     @ManyToOne(fetch = FetchType.LAZY)

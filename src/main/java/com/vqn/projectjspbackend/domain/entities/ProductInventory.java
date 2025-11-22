@@ -8,6 +8,7 @@ import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
+import org.hibernate.annotations.UuidGenerator;
 
 import java.time.LocalDate;
 
@@ -19,6 +20,7 @@ public class ProductInventory {
     @Id
     @Size(max = 50)
     @Column(name = "InventoryID", nullable = false, length = 50)
+    @UuidGenerator
     private String inventoryID;
 
     @ManyToOne(fetch = FetchType.LAZY)

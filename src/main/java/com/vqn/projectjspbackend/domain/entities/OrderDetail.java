@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
+import org.hibernate.annotations.UuidGenerator;
 
 import java.math.BigDecimal;
 
@@ -17,6 +18,7 @@ public class OrderDetail {
     @Id
     @Size(max = 50)
     @Column(name = "OrderDetailID", nullable = false, length = 50)
+    @UuidGenerator
     private String orderDetailID;
 
     @ManyToOne(fetch = FetchType.LAZY)
