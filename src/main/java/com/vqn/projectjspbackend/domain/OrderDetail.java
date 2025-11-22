@@ -1,0 +1,37 @@
+package com.vqn.projectjspbackend.domain;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
+
+import java.math.BigDecimal;
+
+@Getter
+@Setter
+@Entity
+@Table(name = "OrderDetails", schema = "dbo")
+public class OrderDetail {
+    @Id
+    @Size(max = 50)
+    @Column(name = "OrderDetailID", nullable = false, length = 50)
+    private String orderDetailID;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    @JoinColumn(name = "OrderID")
+    private Order orderID;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "ProductID")
+    private Product productID;
+
+    @Column(name = "Quantity")
+    private Integer quantity;
+
+    @Column(name = "UnitPrice", precision = 18)
+    private BigDecimal unitPrice;
+
+}
