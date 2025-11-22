@@ -52,6 +52,7 @@ dependencies {
     implementation("org.springframework.modulith:spring-modulith-starter-jdbc")
     implementation("org.springframework.modulith:spring-modulith-starter-jpa")
     implementation("com.microsoft.sqlserver:mssql-jdbc:13.2.1.jre11")
+    implementation("org.modelmapper:modelmapper:3.2.4")
     compileOnly("org.projectlombok:lombok")
     developmentOnly("org.springframework.boot:spring-boot-devtools")
     annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
