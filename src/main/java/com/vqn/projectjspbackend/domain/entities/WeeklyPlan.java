@@ -1,10 +1,6 @@
-package com.vqn.projectjspbackend.domain;
+package com.vqn.projectjspbackend.domain.entities;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotNull;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
@@ -16,22 +12,28 @@ import java.time.LocalDate;
 @Getter
 @Setter
 @Entity
-@Table(name = "UserPersonalPlans", schema = "dbo")
-public class UserPersonalPlan {
+@Table(name = "WeeklyPlans", schema = "dbo")
+public class WeeklyPlan {
     @Id
-    @Size(max = 50)
-    @Column(name = "UserPlanID", nullable = false, length = 50)
-    private String userPlanID;
-
-    @Size(max = 50)
-    @NotNull
-    @Column(name = "UserID", nullable = false, length = 50)
-    private String userID;
+    @Size(max = 20)
+    @Column(name = "PlanID", nullable = false, length = 20)
+    private String planID;
 
     @Size(max = 255)
     @Nationalized
     @Column(name = "PlanName")
     private String planName;
+
+    @Nationalized
+    @Lob
+    @Column(name = "Description")
+    private String description;
+
+    @Column(name = "WeekNumber")
+    private Integer weekNumber;
+
+    @Column(name = "\"Year\"")
+    private Integer year;
 
     @Column(name = "StartDate")
     private LocalDate startDate;

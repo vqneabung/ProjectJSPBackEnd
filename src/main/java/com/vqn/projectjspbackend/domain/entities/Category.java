@@ -1,4 +1,4 @@
-package com.vqn.projectjspbackend.domain;
+package com.vqn.projectjspbackend.domain.entities;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

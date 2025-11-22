@@ -1,4 +1,4 @@
-package com.vqn.projectjspbackend.domain;
+package com.vqn.projectjspbackend.domain.entities;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
