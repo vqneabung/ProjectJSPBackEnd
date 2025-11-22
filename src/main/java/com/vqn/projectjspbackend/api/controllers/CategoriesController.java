@@ -5,6 +5,7 @@ import com.vqn.projectjspbackend.application.dtos.response.BaseResponse;
 import com.vqn.projectjspbackend.application.interfaces.repositories.CategoryRepository;
 import com.vqn.projectjspbackend.application.interfaces.services.CategoryService;
 import com.vqn.projectjspbackend.domain.entities.Category;
+import com.vqn.projectjspbackend.infrastructure.services.CategoryServiceImpl;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 

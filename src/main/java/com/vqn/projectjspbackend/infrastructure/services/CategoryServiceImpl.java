@@ -5,10 +5,12 @@ import com.vqn.projectjspbackend.application.interfaces.repositories.CategoryRep
 import com.vqn.projectjspbackend.application.interfaces.services.CategoryService;
 import com.vqn.projectjspbackend.domain.entities.Category;
 import org.modelmapper.ModelMapper;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
+@Service
 public class CategoryServiceImpl implements CategoryService {
 
     private final CategoryRepository categoryRepository;
