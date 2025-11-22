@@ -37,5 +37,4 @@ out/
 .vscode/
 
 ### Add env.properties to gitignore ###
-!**/src/main/resources/env.properties
-
+src/main/resources/env.properties
