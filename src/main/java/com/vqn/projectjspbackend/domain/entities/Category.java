@@ -1,15 +1,14 @@
 package com.vqn.projectjspbackend.domain.entities;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 import lombok.Getter;
+import lombok.NonNull;
 import lombok.Setter;
 import org.hibernate.annotations.Nationalized;
 import org.hibernate.annotations.UuidGenerator;
+
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -17,19 +16,19 @@ import org.hibernate.annotations.UuidGenerator;
 @Table(name = "Categories", schema = "dbo")
 public class Category {
     @Id
-    @Size(max = 20)
-    @Column(name = "CategoryID", nullable = false, length = 20)
+    @NonNull
     @UuidGenerator
-    private String categoryID;
+    @Column(name = "CategoryID", nullable = false)
+    private UUID categoryID;
 
-    @Size(max = 100)
     @NotNull
     @Nationalized
-    @Column(name = "CategoryName", nullable = false, length = 100)
+    @Lob
+    @Column(name = "CategoryName", nullable = false)
     private String categoryName;
 
-    @Size(max = 255)
     @Nationalized
+    @Lob
     @Column(name = "Description")
     private String description;
 

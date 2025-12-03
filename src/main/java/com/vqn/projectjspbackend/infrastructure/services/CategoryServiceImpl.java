@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class CategoryServiceImpl implements CategoryService {
@@ -29,7 +30,7 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public Optional<Category> findById(String id) {
-        return categoryRepository.findById(id);
+        return categoryRepository.findById(UUID.fromString(id));
     }
 
     @Override
@@ -49,7 +50,7 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public Optional<Category> update(String id, CategoryRequest categoryRequest) {
-        Optional<Category> existingCategoryOpt = categoryRepository.findById(id);
+        Optional<Category> existingCategoryOpt = categoryRepository.findById(UUID.fromString(id));
         if (existingCategoryOpt.isPresent()) {
             Category existingCategory = existingCategoryOpt.get();
             modelMapper.map(categoryRequest, existingCategory);

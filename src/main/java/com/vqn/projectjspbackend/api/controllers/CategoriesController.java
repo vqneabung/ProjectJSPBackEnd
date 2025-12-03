@@ -35,18 +35,26 @@ public class CategoriesController {
 
     @PostMapping
     public BaseResponse<Category> createCategory(@RequestBody CategoryRequest request) {
-        var category = categoryService.save(request);
-        return category
-                .map(value -> new BaseResponse<>(true, "Category created", value))
-                .orElseGet(() -> new BaseResponse<>(false, "Category could not be created", null));
+        try {
+            var category = categoryService.save(request);
+            return category
+                    .map(value -> new BaseResponse<>(true, "Category created", value))
+                    .orElseGet(() -> new BaseResponse<>(false, "Category could not be created", null));
+        } catch (Exception e) {
+            return new BaseResponse<>(false, "Error creating category: " + e.getMessage(), null);
+        }
     }
 
     @PutMapping("/{id}")
     public BaseResponse<Category> updateCategory(@PathVariable String id, @RequestBody CategoryRequest request) {
-        var category = categoryService.update(id, request);
-        return category
-                .map(value -> new BaseResponse<>(true, "Category updated", value))
-                .orElseGet(() -> new BaseResponse<>(false, "Category could not be updated", null));
+        try {
+            var category = categoryService.update(id, request);
+            return category
+                    .map(value -> new BaseResponse<>(true, "Category updated", value))
+                    .orElseGet(() -> new BaseResponse<>(false, "Category could not be updated", null));
+        } catch (Exception e) {
+            return new BaseResponse<>(false, "Error updating category: " + e.getMessage(), null);
+        }
     }
 
 }
