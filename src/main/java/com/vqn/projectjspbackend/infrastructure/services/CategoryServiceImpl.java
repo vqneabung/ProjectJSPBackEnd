@@ -51,7 +51,7 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public Optional<Category> update(String id, CategoryRequest categoryRequest) {
         Optional<Category> existingCategoryOpt = categoryRepository.findById(UUID.fromString(id));
-        if (existingCategoryOpt.isPresent()) {
+        if (existingCategoryOpt.isPresent()) {  
             Category existingCategory = existingCategoryOpt.get();
             modelMapper.map(categoryRequest, existingCategory);
             Category updatedCategory = categoryRepository.save(existingCategory);
