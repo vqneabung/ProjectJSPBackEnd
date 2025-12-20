@@ -5,11 +5,13 @@ import com.vqn.projectjspbackend.application.interfaces.repositories.DayReposito
 import com.vqn.projectjspbackend.application.interfaces.services.DayService;
 import com.vqn.projectjspbackend.domain.entities.Day;
 import org.modelmapper.ModelMapper;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+@Service
 public class DayServiceImpl implements DayService {
 
     private final DayRepository dayRepository;
